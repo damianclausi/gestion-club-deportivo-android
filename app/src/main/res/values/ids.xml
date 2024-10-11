@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="btnSalir" type="id" />
+    <item name="btnCarnet" type="id" />
+    <item name="btnMorosos" type="id" />
+    <item name="btnActividades" type="id" />
+    <item name="btnAlta" type="id" />
+</resources>

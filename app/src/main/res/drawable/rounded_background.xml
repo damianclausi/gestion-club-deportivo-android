@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Define los bordes redondeados -->
+    <corners android:radius="8dp" />
+
+    <!-- Color de fondo del fondo redondeado -->
+    <solid android:color="#3F51B5" /> <!-- Cambia el color según lo que necesites -->
+
+</shape>

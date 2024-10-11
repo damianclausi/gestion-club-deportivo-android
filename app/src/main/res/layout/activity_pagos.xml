@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_marginRight="8dp"
+    android:minHeight="48dp"
+    android:padding="8dp"
+    tools:context=".Pagos">
+
+    <!-- Título -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="PAGOS"
+        android:textSize="24sp"
+        android:textStyle="bold"
+
+        android:gravity="center"
+        android:textColor="#0056B3" />
+
+    <!-- Subtítulo -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:text="Pagar cuota o actividad" />
+
+    <TextView
+        android:id="@+id/tvSubtitleFind"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ingrese número de cliente" />
+
+    <!-- Contenedor horizontal para EditText y Botón Buscar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <!-- Ingresar número de cliente -->
+        <EditText
+            android:id="@+id/etClientNumber"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ems="10"
+            android:hint="#2324"
+            android:inputType="number"
+            android:backgroundTint="#E8E8E8"
+            android:minHeight="48dp"
+            android:padding="12dp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnFind"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/gradient_blue"
+            android:text="Buscar"
+            android:textColor="@android:color/white"
+            android:textAllCaps="false" />
+    </LinearLayout>
+
+    <!-- Apellido y Nombre -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:id="@+id/tvSurnameName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Apellido y Nombre: "
+            android:layout_marginBottom="8dp"
+            android:textColor="@android:color/black" />
+
+        <TextView
+            android:id="@+id/tvSQLSurnameName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Perez Juan"
+            android:layout_marginBottom="8dp"
+            android:textColor="@android:color/darker_gray" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvSubtitleActivity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tipo de actividad" />
+
+    <!-- Spinner Tipo de Actividad -->
+    <Spinner
+        android:id="@+id/spTipoActividad"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/tipo_actividad"
+        android:minHeight="48dp"
+        android:layout_marginBottom="16dp"
+        android:padding="12dp"
+        android:drawSelectorOnTop="true" />
+
+    <TextView
+        android:id="@+id/tvSubtitlePay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Pagar cuota o actividad"
+        android:textColor="@android:color/darker_gray"
+        android:gravity="center" />
+
+
+    <!-- Grupo de RadioButtons para opciones de pago -->
+    <RadioGroup
+        android:id="@+id/rgPaymentMethod"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        android:orientation="vertical">
+
+
+        <TextView
+            android:id="@+id/tvSubtitleCash"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Efectivo"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black" />
+
+        <!-- Opción de pago en efectivo -->
+        <RadioButton
+            android:id="@+id/rbEfectivo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="$25000"
+            android:textColor="@android:color/black" />
+
+        <TextView
+            android:id="@+id/tvSubtitleCreditCard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tarjeta de Crédito"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:layout_marginTop="16dp" />
+
+        <!-- Opciones de pago con tarjeta -->
+        <RadioButton
+            android:id="@+id/rbFee1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="$25000 - 1 cuota"
+            android:textColor="@android:color/black" />
+
+        <RadioButton
+            android:id="@+id/rbFee3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="$10000 - 3 cuotas"
+            android:textColor="@android:color/black" />
+
+        <RadioButton
+            android:id="@+id/rbFee6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="$7000 - 6 cuotas"
+            android:textColor="@android:color/black" />
+    </RadioGroup>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <!-- Contenedor de Fecha de Pago -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvDatePay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fecha Pago: "
+                android:layout_marginBottom="8dp"
+                android:textColor="@android:color/black" />
+
+            <TextView
+                android:id="@+id/tvSQLDatePay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="17/09/2024"
+                android:layout_marginBottom="8dp"
+                android:textColor="@android:color/darker_gray" />
+        </LinearLayout>
+
+        <!-- Contenedor de Fecha de Vencimiento -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvDateExpiration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fecha Venc: "
+                android:layout_marginBottom="8dp"
+                android:textColor="@android:color/black" />
+
+            <TextView
+                android:id="@+id/tvSQLDateExpiration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="17/10/2024"
+                android:layout_marginBottom="8dp"
+                android:textColor="@android:color/darker_gray" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <!-- Botón alineado a la izquierda -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnPay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/gradient_red"
+            android:text="Pagar"
+            android:textColor="@android:color/white"
+            android:textAllCaps="false" />
+
+        <!-- Espacio para separar los botones -->
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <!-- Botón alineado a la derecha -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnVoucher"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/gradient_blue"
+            android:text="Comprobante"
+            android:textColor="@android:color/white"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnBackPaymentToPrincipalMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/gradient_blue"
+            android:text="Volver"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white" />
+    </LinearLayout>
+
+
+</LinearLayout>

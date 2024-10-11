@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Club Deportivo</string>
+    <string-array name="tipo_actividad">
+        <item>$25000 - FULL ACCESS</item>
+        <item>$4000 - FúTBOL</item>
+        <item>$4000 - BASKET</item>
+    </string-array>
+</resources>

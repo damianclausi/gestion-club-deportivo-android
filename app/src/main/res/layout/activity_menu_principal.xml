@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="16dp"
+    android:background="@drawable/fondo_personalizado"
+    tools:context=".MenuPrincipal">
+
+    <!-- Título principal -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Club Deportivo"
+        android:textColor="@android:color/white"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Subtítulo -->
+    <TextView
+        android:id="@+id/tvSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Clientes"
+        android:textColor="@android:color/white"
+        android:textSize="18sp"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Botón para Alta -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnSignUp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/gradient_blue"
+        android:text="Alta"
+        android:textColor="@android:color/white"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Botón para Actividades -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnActivities"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/gradient_blue"
+        android:text="Actividades"
+        android:textColor="@android:color/white"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Botón para Morosos -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnDebtors"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/gradient_blue"
+        android:text="Morosos"
+        android:textColor="@android:color/white"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Botón para Pagos -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnPayments"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/gradient_blue"
+        android:text="Pagos"
+        android:textColor="@android:color/white"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Contenedor horizontal para el campo de texto y botón de búsqueda -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <!-- Campo de texto para número de socio -->
+        <EditText
+            android:id="@+id/etMemberNumber"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Número de Socio"
+            android:background="@android:drawable/edit_text"
+            android:padding="10dp"
+            android:textColor="@android:color/black"
+            android:inputType="number" />
+
+        <!-- Botón para Buscar Socio -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnFindCard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/gradient_blue"
+            android:text="Buscar Carnet"
+            android:textColor="@android:color/white"
+            android:layout_marginLeft="8dp" />
+    </LinearLayout>
+
+    <!-- Botón para Salir -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnExit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/gradient_blue"
+        android:text="Salir"
+        android:textColor="@android:color/white"
+        android:textSize="12sp"
+        android:layout_marginTop="32dp" />
+
+</LinearLayout>
