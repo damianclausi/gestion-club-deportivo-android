@@ -17,11 +17,36 @@ class MenuPrincipal : AppCompatActivity() {
         }
 
 
+
+        //Alta Cliente
+
+        val btnSignUp = findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.btnSignUp)
+        btnSignUp.setOnClickListener{
+            // Ir a la actividad Pagos
+            val intent = Intent(this, AltaCliente::class.java)
+            startActivity(intent)
+        }
+
+        // Botón Buscar Carnet
+        val btnFindCard = findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.btnFindCard)
+        btnFindCard.setOnClickListener{
+            // Ir a la actividad Pagos
+            val intent = Intent(this, Carnet::class.java)
+            startActivity(intent)
+        }
+
+
         // Botón Pagos
         val btnPayments = findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.btnPayments)
         btnPayments.setOnClickListener{
             // Ir a la actividad Pagos
             val intent = Intent(this, Pagos::class.java)
+            startActivity(intent)
+        }
+        //LISTAR MOROSOS
+        val btnDebtors = findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.btnDebtors)
+        btnDebtors.setOnClickListener{
+            val intent = Intent(this, ListarMorosos::class.java)
             startActivity(intent)
         }
 

@@ -6,7 +6,240 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
+    android:gravity="left"
+    android:padding="15dp"
     tools:context=".AltaCliente">
 
+    <!-- Título Principal -->
+    <TextView
+        android:id="@+id/tvTituloPrincipal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:paddingBottom="16dp"
+        android:text="Alta Cliente"
+        android:textColor="#1F75CC"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <!-- Campo Nombre -->
+    <TextView
+        android:id="@+id/tvNombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nombre"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/etNombre"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Ingrese el nombre"
+        android:inputType="textPersonName"
+        android:padding="8dp"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Campo Apellido -->
+    <TextView
+        android:id="@+id/tvApellido"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Apellido"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/etApellido"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Ingrese el apellido"
+        android:inputType="textPersonName"
+        android:padding="8dp"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Campo Documento -->
+    <TextView
+        android:id="@+id/tvDocumento"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Documento"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/etDocumento"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Ingrese el documento"
+        android:inputType="number"
+        android:padding="8dp"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Campo Fecha de Nacimiento -->
+    <TextView
+        android:id="@+id/tvFechaNacimiento"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Fecha de Nacimiento"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/etFechaNacimiento"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="DD/MM/YYYY"
+        android:focusable="false"
+        android:clickable="true"
+        android:inputType="none"
+        android:padding="8dp"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Campo E-mail -->
+    <TextView
+        android:id="@+id/tvEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="E-mail"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/etEmail"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Ingrese el correo electrónico"
+        android:inputType="textEmailAddress"
+        android:padding="8dp"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Campo Dirección -->
+    <TextView
+        android:id="@+id/tvDireccion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dirección"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/etDireccion"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Ingrese la dirección"
+        android:inputType="textPostalAddress"
+        android:padding="8dp"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Campo Número de Teléfono -->
+    <TextView
+        android:id="@+id/tvTelefono"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Número de Teléfono"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/etTelefono"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Ingrese el número de teléfono"
+        android:inputType="phone"
+        android:padding="8dp"
+        android:layout_marginBottom="12dp"/>
+
+
+
+    <!-- Pregunta: ¿Es socio? -->
+    <TextView
+        android:id="@+id/tvEsSocio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="¿Es socio?"
+        android:textSize="16sp"
+        android:layout_marginBottom="8dp" />
+
+    <RadioGroup
+        android:id="@+id/rgEsSocio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <RadioButton
+            android:id="@+id/rbEsSocioSi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sí" />
+
+        <RadioButton
+            android:id="@+id/rbEsSocioNo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No" />
+    </RadioGroup>
+
+    <!-- Pregunta: ¿Presenta ficha médica? -->
+    <TextView
+        android:id="@+id/tvFichaMedica"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="¿Presenta ficha médica?"
+        android:textSize="16sp"
+        android:layout_marginBottom="8dp" />
+
+    <RadioGroup
+        android:id="@+id/rgFichaMedica"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <RadioButton
+            android:id="@+id/rbFichaMedicaSi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sí" />
+
+        <RadioButton
+            android:id="@+id/rbFichaMedicaNo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No" />
+    </RadioGroup>
+
+    <!-- Botón Inscribir -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:weightSum="3"
+        >
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnInscribir"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:textSize="24dp"
+            android:background="@drawable/gradient_green"
+            android:text="INSCRIBIR"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:layout_weight="1"
+            />
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnAltaToPrincipalMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/gradient_blue"
+            android:text="Volver"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:layout_weight="1"
+            />
+
+
+    </LinearLayout>
 </LinearLayout>

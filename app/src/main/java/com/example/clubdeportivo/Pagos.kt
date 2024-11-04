@@ -14,12 +14,20 @@ class Pagos : AppCompatActivity() {
 
         setContentView(R.layout.activity_pagos)
 
+        //Comprobante Pago
+        val btnVoucher = findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.btnVoucher)
+        btnVoucher.setOnClickListener{
+            val intent = Intent(this, ComprobantePago::class.java)
+            startActivity(intent)
+        }
 
         val btnBackPaymentToPrincipalMenu = findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.btnBackPaymentToPrincipalMenu)
         btnBackPaymentToPrincipalMenu.setOnClickListener{
             val intent = Intent(this, MenuPrincipal::class.java)
             startActivity(intent)
         }
+
+
     }
 
 

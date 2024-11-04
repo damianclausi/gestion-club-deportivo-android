@@ -5,5 +5,5 @@
         android:startColor="#FF0000"
         android:endColor="#FF7F7F"
         android:angle="45" />
-    <corners android:radius="8dp" /> <!-- Opcional: Esquinas redondeadas -->
+    <corners android:radius="16dp" /> <!-- Opcional: Esquinas redondeadas -->
 </shape>
