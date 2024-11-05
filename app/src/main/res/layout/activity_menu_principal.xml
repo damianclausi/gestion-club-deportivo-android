@@ -83,24 +83,22 @@
         <!-- Campo de texto para número de socio -->
         <EditText
             android:id="@+id/etMemberNumber"
-            android:layout_width="0dp"
+            android:layout_width="273dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="Número de Socio"
             android:background="@android:drawable/edit_text"
+            android:hint="Número de Socio"
+            android:inputType="number"
             android:padding="10dp"
-            android:textColor="@android:color/black"
-            android:inputType="number" />
+            android:textColor="@android:color/black" />
 
         <!-- Botón para Buscar Socio -->
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnFindCard"
+        <ImageView
+            android:id="@+id/ivFindCard"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/gradient_blue"
-            android:text="Buscar Carnet"
-            android:textColor="@android:color/white"
-            android:layout_marginLeft="8dp" />
+            android:src="@drawable/search_24px" />
+
     </LinearLayout>
 
     <!-- Botón para Salir -->

@@ -3,6 +3,7 @@ package com.example.clubdeportivo
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 
 class MenuPrincipal : AppCompatActivity() {
@@ -28,7 +29,7 @@ class MenuPrincipal : AppCompatActivity() {
         }
 
         // Botón Buscar Carnet
-        val btnFindCard = findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.btnFindCard)
+        val btnFindCard = findViewById<ImageView>(R.id.ivFindCard)
         btnFindCard.setOnClickListener{
             // Ir a la actividad Pagos
             val intent = Intent(this, Carnet::class.java)
