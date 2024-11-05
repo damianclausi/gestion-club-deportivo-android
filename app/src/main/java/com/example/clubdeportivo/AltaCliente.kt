@@ -32,6 +32,8 @@ class AltaCliente : AppCompatActivity() {
                 Toast.makeText(this,"Opción: Es Socio",Toast.LENGTH_SHORT).show()
             }else if(rbFichaMedicaNo.isChecked){
                 Toast.makeText(this,"Opción: Es No Socio",Toast.LENGTH_SHORT).show()
+            }else{
+                Toast.makeText(this,"Seleccione una opción para Socio",Toast.LENGTH_SHORT).show()
             }
         }
 
