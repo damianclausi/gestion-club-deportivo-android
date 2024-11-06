@@ -377,14 +377,13 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         return isSocio
     }
 
-    // Insertar pago en pagos_cuotas para socios
-    fun insertPaymentCuota(clientNumber: Int, activity: String, paymentMethod: String, cost: Float): Boolean {
+    fun insertPaymentCuota(clientNumber: Int, activity: String, paymentMethod: String, cost: Float, fechaVencimiento: String): Boolean {
         val db = this.writableDatabase
         val values = ContentValues().apply {
             put("Descripcion", "Actividad: $activity - Costo: $$cost - Forma de pago: $paymentMethod")
             put("Monto", cost)
             put("Fecha_Pago", getCurrentDate())
-            put("Fecha_Vencimiento", getOneMonthLaterDate())
+            put("Fecha_Vencimiento", fechaVencimiento)
             put("Id_Socio", clientNumber)
         }
         val success = db.insert("pagos_cuotas", null, values) != -1L
@@ -392,14 +391,13 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         return success
     }
 
-    // Insertar pago en pagos_actividades para no socios
-    fun insertPaymentActividad(clientNumber: Int, activity: String, paymentMethod: String, cost: Float): Boolean {
+    fun insertPaymentActividad(clientNumber: Int, activity: String, paymentMethod: String, cost: Float, fechaVencimiento: String): Boolean {
         val db = this.writableDatabase
         val values = ContentValues().apply {
             put("Descripcion", "Actividad: $activity - Costo: $$cost - Forma de pago: $paymentMethod")
             put("Monto", cost)
             put("Fecha_Pago", getCurrentDate())
-            put("Fecha_Vencimiento", getOneMonthLaterDate())
+            put("Fecha_Vencimiento", fechaVencimiento)
             put("Id_NoSocio", clientNumber)
         }
         val success = db.insert("pagos_actividades", null, values) != -1L

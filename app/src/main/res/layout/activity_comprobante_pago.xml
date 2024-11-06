@@ -129,39 +129,10 @@
         android:layout_marginTop="16dp">
 
         <!-- Subtotal -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Subtotal"
-            android:textStyle="bold" />
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="$97.00" />
 
         <!-- Descuentos -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Descuentos"
-            android:textStyle="bold"
-            android:layout_marginTop="4dp" />
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="$19.99" />
 
         <!-- IVA -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="IVA"
-            android:textStyle="bold"
-            android:layout_marginTop="4dp" />
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="$4.00" />
 
         <!-- Total -->
         <TextView
