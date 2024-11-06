@@ -273,6 +273,17 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         return actividadesClientes
     }
 
+    fun validateUser(username: String, password: String): Boolean {
+        val db = this.readableDatabase
+        val query = "SELECT * FROM usuarios WHERE NombreUsu = ? AND PassUsu = ? AND Activo = 1"
+        val cursor = db.rawQuery(query, arrayOf(username, password))
+
+        val isValid = cursor.count > 0
+        cursor.close()
+        return isValid
+    }
+
+
 
 
 

@@ -3,30 +3,37 @@ package com.example.clubdeportivo
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import androidx.activity.enableEdgeToEdge
+import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var dbHelper: ClubDeportivoDataBaseHelper
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        //se generan por defualt
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        //método para capturar un Id -> findViewById del tipo Button
+        dbHelper = ClubDeportivoDataBaseHelper(this)
+
+        val etEmail = findViewById<EditText>(R.id.etEmail)
+        val etPassword = findViewById<EditText>(R.id.etPassword)
         val btnIngresar = findViewById<Button>(R.id.btnIngresar)
 
-        //método click
-        btnIngresar.setOnClickListener{
-            // Intent me permitei ir de una Activiy a otra
-            //le tengo que pasar el contexto en el que trabajo "this" y con que pantalal me voy a comunicar MenuPrincipal
+        btnIngresar.setOnClickListener {
+            val username = etEmail.text.toString().trim()
+            val password = etPassword.text.toString().trim()
 
-            val intent = Intent(this,MenuPrincipal::class.java)
-            startActivity(intent) //inicia el intent
-
+            if (dbHelper.validateUser(username, password)) {
+                // Usuario válido, redirigir al menú principal
+                val intent = Intent(this, MenuPrincipal::class.java)
+                startActivity(intent)
+                finish()
+            } else {
+                // Usuario o contraseña incorrectos
+                Toast.makeText(this, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
+            }
         }
-
-
     }
 }
