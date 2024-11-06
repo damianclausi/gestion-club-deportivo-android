@@ -20,6 +20,12 @@ class AltaCliente : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_alta_cliente)
 
+        val btnAltaToPrincipalMenu = findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.btnAltaToPrincipalMenu)
+        btnAltaToPrincipalMenu.setOnClickListener {
+            val intent = Intent(this, MenuPrincipal::class.java)
+            startActivity(intent)
+        }
+
         dbHelper = ClubDeportivoDataBaseHelper(this)
 
         val etNombre = findViewById<EditText>(R.id.etNombre)

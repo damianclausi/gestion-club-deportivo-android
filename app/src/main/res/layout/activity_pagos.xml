@@ -160,21 +160,21 @@
             android:id="@+id/rbFee1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="$25000 - 1 cuota"
+            android:text="1 cuota"
             android:textColor="@android:color/black" />
 
         <RadioButton
             android:id="@+id/rbFee3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="$10000 - 3 cuotas"
+            android:text="3 cuotas"
             android:textColor="@android:color/black" />
 
         <RadioButton
             android:id="@+id/rbFee6"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="$7000 - 6 cuotas"
+            android:text="6 cuotas"
             android:textColor="@android:color/black" />
     </RadioGroup>
 

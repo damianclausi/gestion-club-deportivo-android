@@ -4,6 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.content.ContentValues
+import java.util.Calendar
 
 
 data class SocioData(
@@ -32,6 +33,19 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         private const val TABLE_PAGOS_CUOTAS = "pagos_cuotas"
         private const val TABLE_PAGOS_ACTIVIDADES = "pagos_actividades"
     }
+
+    // Definimos la data class para los datos del cliente
+    data class ClientData(
+        val nombre: String,
+        val apellido: String,
+        val esSocio: Boolean
+    )
+
+    // Clase de datos para actividades
+    data class ActivityData(
+        val nombre: String,
+        val costo: Float
+    )
 
     override fun onCreate(db: SQLiteDatabase) {
         // Creación de tablas
@@ -353,7 +367,125 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         return db.insert(TABLE_NO_SOCIOS, null, values)
     }
 
+    //Pagos
+    // Verificar si el cliente es socio
+    fun isSocio(clientNumber: Int): Boolean {
+        val db = this.readableDatabase
+        val cursor = db.rawQuery("SELECT COUNT(*) FROM socios WHERE Id_Cliente = ?", arrayOf(clientNumber.toString()))
+        val isSocio = if (cursor.moveToFirst()) cursor.getInt(0) > 0 else false
+        cursor.close()
+        return isSocio
+    }
 
+    // Insertar pago en pagos_cuotas para socios
+    fun insertPaymentCuota(clientNumber: Int, activity: String, paymentMethod: String, cost: Float): Boolean {
+        val db = this.writableDatabase
+        val values = ContentValues().apply {
+            put("Descripcion", "Actividad: $activity - Costo: $$cost - Forma de pago: $paymentMethod")
+            put("Monto", cost)
+            put("Fecha_Pago", getCurrentDate())
+            put("Fecha_Vencimiento", getOneMonthLaterDate())
+            put("Id_Socio", clientNumber)
+        }
+        val success = db.insert("pagos_cuotas", null, values) != -1L
+        db.close()
+        return success
+    }
+
+    // Insertar pago en pagos_actividades para no socios
+    fun insertPaymentActividad(clientNumber: Int, activity: String, paymentMethod: String, cost: Float): Boolean {
+        val db = this.writableDatabase
+        val values = ContentValues().apply {
+            put("Descripcion", "Actividad: $activity - Costo: $$cost - Forma de pago: $paymentMethod")
+            put("Monto", cost)
+            put("Fecha_Pago", getCurrentDate())
+            put("Fecha_Vencimiento", getOneMonthLaterDate())
+            put("Id_NoSocio", clientNumber)
+        }
+        val success = db.insert("pagos_actividades", null, values) != -1L
+        db.close()
+        return success
+    }
+
+    // Métodos para obtener fechas
+    private fun getCurrentDate(): String {
+        val calendar = Calendar.getInstance()
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH) + 1
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+        return "$year-${String.format("%02d", month)}-${String.format("%02d", day)}"
+    }
+
+    private fun getOneMonthLaterDate(): String {
+        val calendar = Calendar.getInstance()
+        calendar.add(Calendar.MONTH, 1)
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH) + 1
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+        return "$year-${String.format("%02d", month)}-${String.format("%02d", day)}"
+    }
+
+    // Método para obtener datos del cliente
+    fun getClientData(clientNumber: Int): ClientData? {
+        val db = this.readableDatabase
+        val query = """
+        SELECT clientes.Nombre, clientes.Apellido,
+        CASE WHEN socios.Id_Cliente IS NOT NULL THEN 1 ELSE 0 END AS esSocio
+        FROM clientes
+        LEFT JOIN socios ON clientes.Id_Cliente = socios.Id_Cliente
+        WHERE clientes.Id_Cliente = ?
+    """
+        val cursor = db.rawQuery(query, arrayOf(clientNumber.toString()))
+
+        return if (cursor.moveToFirst()) {
+            val nombre = cursor.getString(cursor.getColumnIndexOrThrow("Nombre"))
+            val apellido = cursor.getString(cursor.getColumnIndexOrThrow("Apellido"))
+            val esSocio = cursor.getInt(cursor.getColumnIndexOrThrow("esSocio")) == 1
+            cursor.close()
+            ClientData(nombre, apellido, esSocio)
+        } else {
+            cursor.close()
+            null
+        }
+    }
+
+
+
+
+    // Método en ClubDeportivoDataBaseHelper
+    fun getAvailableActivities(): List<ActivityData> {
+        val db = this.readableDatabase
+        val activities = mutableListOf<ActivityData>()
+
+        // Consulta para obtener nombres y costos de las actividades
+        val query = "SELECT Nombre, Costo FROM actividades WHERE Disponibilidad = 1"
+        val cursor = db.rawQuery(query, null)
+
+        if (cursor.moveToFirst()) {
+            do {
+                val nombre = cursor.getString(cursor.getColumnIndexOrThrow("Nombre"))
+                val costo = cursor.getFloat(cursor.getColumnIndexOrThrow("Costo"))
+                activities.add(ActivityData(nombre, costo))
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return activities
+    }
+
+    fun getActivityCost(activityName: String): Float? {
+        val db = this.readableDatabase
+        val query = "SELECT Costo FROM actividades WHERE Nombre = ?"
+        val cursor = db.rawQuery(query, arrayOf(activityName))
+
+        return if (cursor.moveToFirst()) {
+            val cost = cursor.getFloat(cursor.getColumnIndexOrThrow("Costo"))
+            cursor.close()
+            cost
+        } else {
+            cursor.close()
+            null
+        }
+    }
 
 
 
