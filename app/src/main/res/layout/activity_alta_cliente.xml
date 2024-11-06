@@ -29,7 +29,6 @@
 
         <!-- Campo Nombre -->
         <TextView
-            android:id="@+id/tvNombre"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Nombre"
@@ -46,7 +45,6 @@
 
         <!-- Campo Apellido -->
         <TextView
-            android:id="@+id/tvApellido"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Apellido"
@@ -63,7 +61,6 @@
 
         <!-- Campo Documento -->
         <TextView
-            android:id="@+id/tvDocumento"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Documento"
@@ -80,7 +77,6 @@
 
         <!-- Campo Fecha de Nacimiento -->
         <TextView
-            android:id="@+id/tvFechaNacimiento"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Fecha de Nacimiento"
@@ -93,13 +89,11 @@
             android:hint="DD/MM/YYYY"
             android:focusable="false"
             android:clickable="true"
-            android:inputType="none"
             android:padding="8dp"
             android:layout_marginBottom="12dp"/>
 
         <!-- Campo E-mail -->
         <TextView
-            android:id="@+id/tvEmail"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="E-mail"
@@ -116,7 +110,6 @@
 
         <!-- Campo Dirección -->
         <TextView
-            android:id="@+id/tvDireccion"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Dirección"
@@ -133,7 +126,6 @@
 
         <!-- Campo Número de Teléfono -->
         <TextView
-            android:id="@+id/tvTelefono"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Número de Teléfono"
@@ -150,7 +142,6 @@
 
         <!-- Pregunta: ¿Es socio? -->
         <TextView
-            android:id="@+id/tvEsSocio"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="¿Es socio?"
@@ -179,7 +170,6 @@
 
         <!-- Pregunta: ¿Presenta ficha médica? -->
         <TextView
-            android:id="@+id/tvFichaMedica"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="¿Presenta ficha médica?"

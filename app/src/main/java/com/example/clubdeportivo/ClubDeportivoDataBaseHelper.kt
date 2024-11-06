@@ -3,6 +3,8 @@ package com.example.clubdeportivo
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import android.content.ContentValues
+
 
 data class SocioData(
     val id: String,
@@ -318,6 +320,39 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
             db.close()
         }
     }
+
+    fun insertCliente(nombre: String, apellido: String, documento: Int, direccion: String, fechaNacimiento: String, fichaMedica: Boolean): Long {
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put("Nombre", nombre)
+            put("Apellido", apellido)
+            put("DNI", documento)
+            put("Direccion", direccion)
+            put("Fecha_Nacimiento", fechaNacimiento)
+            put("Ficha_Medica", if (fichaMedica) 1 else 0)
+            put("Fecha_Alta", System.currentTimeMillis()) // Puedes ajustar el formato según tu necesidad
+        }
+        return db.insert(TABLE_CLIENTES, null, values)
+    }
+
+    fun insertSocio(idCliente: Int): Long {
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put("Id_Cliente", idCliente)
+            put("Activo", 1)
+        }
+        return db.insert(TABLE_SOCIOS, null, values)
+    }
+
+    fun insertNoSocio(idCliente: Int): Long {
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put("Id_Cliente", idCliente)
+            put("Activo", 1)
+        }
+        return db.insert(TABLE_NO_SOCIOS, null, values)
+    }
+
 
 
 
