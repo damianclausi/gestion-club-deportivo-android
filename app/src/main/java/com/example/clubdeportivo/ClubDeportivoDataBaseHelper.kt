@@ -4,6 +4,16 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
+data class SocioData(
+    val id: String,
+    val nombre: String,
+    val documento: String,
+    val direccion: String,
+    val fechaNacimiento: String,
+    val fechaIngreso: String
+)
+
+
 class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
 
     companion object {
@@ -282,6 +292,33 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         cursor.close()
         return isValid
     }
+
+    fun getSocioData(memberNumber: String): SocioData? {
+        val db = this.readableDatabase
+        val query = """
+            SELECT Id_Cliente, Nombre || ' ' || Apellido AS NombreCompleto, DNI, Direccion, Fecha_Nacimiento, Fecha_Alta
+            FROM clientes
+            WHERE Id_Cliente = ?
+        """
+        val cursor = db.rawQuery(query, arrayOf(memberNumber))
+
+        return if (cursor.moveToFirst()) {
+            val id = cursor.getString(cursor.getColumnIndexOrThrow("Id_Cliente"))
+            val nombreCompleto = cursor.getString(cursor.getColumnIndexOrThrow("NombreCompleto"))
+            val documento = cursor.getString(cursor.getColumnIndexOrThrow("DNI"))
+            val direccion = cursor.getString(cursor.getColumnIndexOrThrow("Direccion"))
+            val fechaNacimiento = cursor.getString(cursor.getColumnIndexOrThrow("Fecha_Nacimiento"))
+            val fechaIngreso = cursor.getString(cursor.getColumnIndexOrThrow("Fecha_Alta"))
+
+            SocioData(id, nombreCompleto, documento, direccion, fechaNacimiento, fechaIngreso)
+        } else {
+            null
+        }.also {
+            cursor.close()
+            db.close()
+        }
+    }
+
 
 
 

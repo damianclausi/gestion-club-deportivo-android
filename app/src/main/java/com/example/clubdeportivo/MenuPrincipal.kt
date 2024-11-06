@@ -3,6 +3,7 @@ package com.example.clubdeportivo
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 
@@ -61,6 +62,20 @@ class MenuPrincipal : AppCompatActivity() {
         }
 
 
+        val etMemberNumber = findViewById<EditText>(R.id.etMemberNumber)
+        val ivFindCard = findViewById<ImageView>(R.id.ivFindCard)
+
+        ivFindCard.setOnClickListener {
+            val memberNumber = etMemberNumber.text.toString()
+            if (memberNumber.isNotEmpty()) {
+                val intent = Intent(this, Carnet::class.java)
+                intent.putExtra("memberNumber", memberNumber)
+                startActivity(intent)
+            } else {
+                // Manejo de caso donde el número de socio está vacío
+                etMemberNumber.error = "Por favor, ingrese el número de socio"
+            }
+        }
 
 
     }
