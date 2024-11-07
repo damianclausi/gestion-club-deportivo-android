@@ -30,17 +30,12 @@
         android:gravity="center_vertical"
         android:layout_marginBottom="8dp">
 
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="ID Cliente"
-            android:textStyle="bold" />
+
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="2"
+            android:layout_weight="1"
             android:text="Apellido y Nombre"
             android:textStyle="bold" />
 
@@ -49,6 +44,12 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Actividad"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.5"
+            android:text="Fecha"
             android:textStyle="bold" />
     </LinearLayout>
 

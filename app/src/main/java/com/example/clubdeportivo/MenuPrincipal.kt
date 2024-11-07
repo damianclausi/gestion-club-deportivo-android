@@ -2,12 +2,17 @@ package com.example.clubdeportivo
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class MenuPrincipal : AppCompatActivity() {
+
+    private lateinit var dbHelper: ClubDeportivoDataBaseHelper
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_menu_principal)
@@ -75,6 +80,19 @@ class MenuPrincipal : AppCompatActivity() {
                 // Manejo de caso donde el número de socio está vacío
                 etMemberNumber.error = "Por favor, ingrese el número de socio"
             }
+        }
+
+        dbHelper = ClubDeportivoDataBaseHelper(this)
+
+        //val btnDebtors = findViewById<Button>(R.id.btnDebtors)
+
+        // Recibir el estado de admin desde el Intent
+        val isAdmin = intent.getBooleanExtra("isAdmin", false)
+
+        // Verificar si el usuario es administrador para mostrar o ocultar el botón
+        if (!isAdmin) {
+            btnDebtors.visibility = View.GONE  // Ocultar el botón si el usuario no es admin
+            Toast.makeText(this, "Debe ser administrador para ver los morosos", Toast.LENGTH_SHORT).show()
         }
 
 

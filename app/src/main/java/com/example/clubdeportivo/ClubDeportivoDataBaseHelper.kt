@@ -4,7 +4,9 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.content.ContentValues
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Locale
 
 
 data class SocioData(
@@ -280,30 +282,54 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         val actividadesClientes = mutableListOf<String>()
         val db = this.readableDatabase
         val query = """
-        SELECT clientes.Id_Cliente AS "ID Cliente",
-               clientes.Apellido || ' ' || clientes.Nombre AS "Apellido y Nombre",
-               actividades.Nombre AS "Actividad"
+        SELECT 
+            clientes.Apellido || ' ' || clientes.Nombre AS "Apellido y Nombre",
+            actividades.Nombre AS "Actividad",
+            pagos_actividades.Fecha_Vencimiento AS "Fecha Vencimiento"
         FROM clientes
         JOIN no_socios ON clientes.Id_Cliente = no_socios.Id_Cliente
         JOIN no_socios_actividades ON no_socios.Id_NoSocio = no_socios_actividades.Id_NoSocio
         JOIN actividades ON no_socios_actividades.Id_Actividad = actividades.Id_Actividad
-        ORDER BY clientes.Apellido, clientes.Nombre
+        JOIN pagos_actividades ON pagos_actividades.Id_NoSocio = no_socios.Id_NoSocio
+        ORDER BY clientes.Apellido, clientes.Nombre, actividades.Nombre
     """
+
         val cursor = db.rawQuery(query, null)
         if (cursor.moveToFirst()) {
             do {
-                val idCliente = cursor.getString(cursor.getColumnIndexOrThrow("ID Cliente"))
                 val nombreCompleto = cursor.getString(cursor.getColumnIndexOrThrow("Apellido y Nombre"))
                 val actividad = cursor.getString(cursor.getColumnIndexOrThrow("Actividad"))
+                val rawFechaVencimiento = cursor.getString(cursor.getColumnIndexOrThrow("Fecha Vencimiento"))
 
-                // Agrega un tab adicional después de ID Cliente para mayor separación
-                val formattedText = String.format("%-10s\t\t\t\t\t%-20s\t\t\t\t\t\t\t\t%s", idCliente, nombreCompleto, actividad)
+                // Format the date manually
+                val fechaVencimiento = formatFechaManually(rawFechaVencimiento)
+
+                // Format the line with adjusted spacing, without showing ID
+                val formattedText = String.format("%-25s%-20s%s", nombreCompleto, actividad, fechaVencimiento)
                 actividadesClientes.add(formattedText)
             } while (cursor.moveToNext())
         }
         cursor.close()
         return actividadesClientes
     }
+
+    fun formatFechaManually(rawDate: String): String {
+        return if (rawDate.contains("-")) {
+            // Split the date by "-" and rearrange to dd-MM-yy
+            val parts = rawDate.split("-")
+            "${parts[2]}-${parts[1]}-${parts[0].takeLast(2)}"
+        } else {
+            rawDate // Return as-is if unexpected format
+        }
+    }
+
+
+
+
+
+
+
+
 
     fun validateUser(username: String, password: String): Boolean {
         val db = this.readableDatabase
@@ -520,6 +546,26 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         }
         cursor.close()
         return clientesMorosos
+    }
+
+    var isAdmin: Boolean = false  // Variable para almacenar si el usuario es administrador
+
+
+    // Método para validar el usuario y verificar si es admin
+    fun validateUserAndCheckAdmin(username: String, password: String): Boolean {
+        val db = this.readableDatabase
+        val query = "SELECT RolUsu FROM $TABLE_USUARIOS WHERE NombreUsu = ? AND PassUsu = ?"
+        val cursor = db.rawQuery(query, arrayOf(username, password))
+
+        return if (cursor.moveToFirst()) {
+            val rolUsuario = cursor.getInt(cursor.getColumnIndexOrThrow("RolUsu"))
+            isAdmin = (rolUsuario == 120) // Guardamos si es admin
+            cursor.close()
+            true // Usuario válido
+        } else {
+            cursor.close()
+            false // Usuario no encontrado
+        }
     }
 
 }

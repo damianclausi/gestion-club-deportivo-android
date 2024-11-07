@@ -19,21 +19,26 @@ class MainActivity : AppCompatActivity() {
 
         val etEmail = findViewById<EditText>(R.id.etEmail)
         val etPassword = findViewById<EditText>(R.id.etPassword)
+
+
+        dbHelper = ClubDeportivoDataBaseHelper(this)
+
         val btnIngresar = findViewById<Button>(R.id.btnIngresar)
-
         btnIngresar.setOnClickListener {
-            val username = etEmail.text.toString().trim()
-            val password = etPassword.text.toString().trim()
+            val username = findViewById<EditText>(R.id.etEmail).text.toString()
+            val password = findViewById<EditText>(R.id.etPassword).text.toString()
 
-            if (dbHelper.validateUser(username, password)) {
-                // Usuario válido, redirigir al menú principal
-                val intent = Intent(this, MenuPrincipal::class.java)
+            // Validamos al usuario y verificamos el rol
+            if (dbHelper.validateUserAndCheckAdmin(username, password)) {
+                // Pasamos el estado de admin como extra
+                val intent = Intent(this, MenuPrincipal::class.java).apply {
+                    putExtra("isAdmin", dbHelper.isAdmin)
+                }
                 startActivity(intent)
-                finish()
             } else {
-                // Usuario o contraseña incorrectos
-                Toast.makeText(this, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Credenciales incorrectas", Toast.LENGTH_SHORT).show()
             }
         }
+
     }
 }

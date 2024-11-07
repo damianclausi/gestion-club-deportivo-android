@@ -46,7 +46,7 @@
             android:id="@+id/etEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Email"
+            android:hint="Usuario/Email"
             android:inputType="textEmailAddress"
             android:padding="12dp"
             android:background="@drawable/rounded_edittext_white_border"
