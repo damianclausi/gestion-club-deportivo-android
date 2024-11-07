@@ -51,7 +51,7 @@ class MenuPrincipal : AppCompatActivity() {
             startActivity(intent)
         }
         //LISTAR MOROSOS
-        val btnDebtors = findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.btnDebtors)
+        val btnDebtors = findViewById<Button>(R.id.btnDebtors)
         btnDebtors.setOnClickListener{
             val intent = Intent(this, ListarMorosos::class.java)
             startActivity(intent)
@@ -84,17 +84,18 @@ class MenuPrincipal : AppCompatActivity() {
 
         dbHelper = ClubDeportivoDataBaseHelper(this)
 
-        //val btnDebtors = findViewById<Button>(R.id.btnDebtors)
 
-        // Recibir el estado de admin desde el Intent
-        val isAdmin = intent.getBooleanExtra("isAdmin", false)
-
-        // Verificar si el usuario es administrador para mostrar o ocultar el botón
-        if (!isAdmin) {
-            btnDebtors.visibility = View.GONE  // Ocultar el botón si el usuario no es admin
-            Toast.makeText(this, "Debe ser administrador para ver los morosos", Toast.LENGTH_SHORT).show()
+        if (!App.isAdmin) {
+            btnDebtors.visibility = View.GONE
+            btnDebtors.setOnClickListener {
+                Toast.makeText(this, "Debe ser administrador para ver los morosos", Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            // Configuración del botón para los administradores
+            btnDebtors.setOnClickListener {
+                // Acción para ver morosos
+            }
         }
-
 
     }
 }

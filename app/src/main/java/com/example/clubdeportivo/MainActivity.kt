@@ -32,13 +32,15 @@ class MainActivity : AppCompatActivity() {
             if (dbHelper.validateUserAndCheckAdmin(username, password)) {
                 // Pasamos el estado de admin como extra
                 val intent = Intent(this, MenuPrincipal::class.java).apply {
-                    putExtra("isAdmin", dbHelper.isAdmin)
+                    //putExtra("isAdmin", dbHelper.isAdmin)
+                    putExtra("isAdmin", App.isAdmin)
                 }
                 startActivity(intent)
             } else {
                 Toast.makeText(this, "Credenciales incorrectas", Toast.LENGTH_SHORT).show()
             }
         }
+
 
     }
 }

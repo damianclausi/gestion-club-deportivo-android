@@ -548,7 +548,7 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         return clientesMorosos
     }
 
-    var isAdmin: Boolean = false  // Variable para almacenar si el usuario es administrador
+    //var isAdmin: Boolean = false  // Variable para almacenar si el usuario es administrador
 
 
     // Método para validar el usuario y verificar si es admin
@@ -559,7 +559,7 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
 
         return if (cursor.moveToFirst()) {
             val rolUsuario = cursor.getInt(cursor.getColumnIndexOrThrow("RolUsu"))
-            isAdmin = (rolUsuario == 120) // Guardamos si es admin
+            App.isAdmin = (rolUsuario == 120) // Guardamos si es admin
             cursor.close()
             true // Usuario válido
         } else {
@@ -567,5 +567,7 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
             false // Usuario no encontrado
         }
     }
+
+
 
 }
