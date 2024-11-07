@@ -406,7 +406,7 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
     }
 
     // Métodos para obtener fechas
-    private fun getCurrentDate(): String {
+    public fun getCurrentDate(): String {
         val calendar = Calendar.getInstance()
         val year = calendar.get(Calendar.YEAR)
         val month = calendar.get(Calendar.MONTH) + 1
@@ -414,7 +414,7 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         return "$year-${String.format("%02d", month)}-${String.format("%02d", day)}"
     }
 
-    private fun getOneMonthLaterDate(): String {
+    public fun getOneMonthLaterDate(): String {
         val calendar = Calendar.getInstance()
         calendar.add(Calendar.MONTH, 1)
         val year = calendar.get(Calendar.YEAR)
