@@ -47,6 +47,12 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         val costo: Float
     )
 
+    data class ClienteMoroso(
+        val clienteId: Int,
+        val nombreCompleto:
+        String, val diasMora: Int)
+
+
     override fun onCreate(db: SQLiteDatabase) {
         // Creación de tablas
         val createClientesTable = """
@@ -485,10 +491,35 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         }
     }
 
+    //moroso
+    fun obtenerClientesMorosos(): List<ClienteMoroso> {
+        val clientesMorosos = mutableListOf<ClienteMoroso>()
+        val db = this.readableDatabase
+        val query = """
+        SELECT c.Id_Cliente AS clienteId,
+               c.Apellido || ' ' || c.Nombre AS nombreCompleto,
+               CASE 
+                   WHEN MAX(p.Fecha_Vencimiento) < DATE('now') 
+                   THEN CAST((JULIANDAY(DATE('now')) - JULIANDAY(MAX(p.Fecha_Vencimiento))) AS INTEGER)
+                   ELSE 0 
+               END AS diasMora
+        FROM clientes AS c
+        JOIN pagos_cuotas AS p ON c.Id_Cliente = p.Id_Socio
+        GROUP BY c.Id_Cliente, c.Apellido, c.Nombre
+        HAVING diasMora > 0
+    """
+        val cursor = db.rawQuery(query, null)
+        if (cursor.moveToFirst()) {
+            do {
+                val clienteId = cursor.getInt(cursor.getColumnIndexOrThrow("clienteId"))
+                val nombreCompleto = cursor.getString(cursor.getColumnIndexOrThrow("nombreCompleto"))
+                val diasMora = cursor.getInt(cursor.getColumnIndexOrThrow("diasMora"))
 
-
-
-
-
+                clientesMorosos.add(ClienteMoroso(clienteId, nombreCompleto, diasMora))
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        return clientesMorosos
+    }
 
 }
