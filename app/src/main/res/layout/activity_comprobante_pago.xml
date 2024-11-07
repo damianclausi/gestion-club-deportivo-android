@@ -38,7 +38,7 @@
             android:id="@+id/tvComprobanteNombreyApellido"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Nombre y Apellido"
+            android:text="Apellido y Nombre"
             android:textColor="#8E8E8E" />
 
         <!-- ID Cliente -->

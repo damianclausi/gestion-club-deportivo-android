@@ -22,6 +22,15 @@ class Pagos : AppCompatActivity() {
     private lateinit var btnPay: Button
     private lateinit var btnVoucher: Button
 
+    // Variables para almacenar datos del cliente
+    private var clienteNombreCompleto: String = ""
+    private var clienteId: String = ""
+    private var tipoCliente: String = ""
+    private var tipoActividad: String = ""
+    private var fechaInscripcion: String = ""
+    private var fechaVencimiento: String = ""
+    private var total: String = ""
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pagos)
@@ -34,7 +43,7 @@ class Pagos : AppCompatActivity() {
 
         dbHelper = ClubDeportivoDataBaseHelper(this)
 
-        // Vincular vistas
+        // Vinculación de vistas
         etClientNumber = findViewById(R.id.etClientNumber)
         tvSQLSurnameName = findViewById(R.id.tvSQLSurnameName)
         spTipoActividad = findViewById(R.id.spTipoActividad)
@@ -47,16 +56,17 @@ class Pagos : AppCompatActivity() {
         btnPay = findViewById(R.id.btnPay)
         btnVoucher = findViewById(R.id.btnVoucher)
 
-        btnVoucher.visibility = View.GONE // Ocultar btnVoucher al inicio
+        // Ocultar btnVoucher inicialmente
+        btnVoucher.visibility = View.GONE
 
         // Configurar Spinner inicialmente vacío
         spTipoActividad.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, listOf(""))
 
         // Buscar cliente y configurar opciones de pago
         btnFind.setOnClickListener {
+            btnVoucher.visibility = View.GONE // Ocultar btnVoucher en cada nueva búsqueda
             val clientNumber = etClientNumber.text.toString().toIntOrNull()
             if (clientNumber != null) {
-                btnVoucher.visibility = View.GONE // Ocultar btnVoucher al buscar un cliente nuevo
                 findClientAndSetupPaymentOptions(clientNumber)
             } else {
                 Toast.makeText(this, "Ingrese un número de cliente válido", Toast.LENGTH_SHORT).show()
@@ -66,21 +76,22 @@ class Pagos : AppCompatActivity() {
         // Procesar el pago
         btnPay.setOnClickListener {
             if (processPayment()) {
-                btnVoucher.visibility = View.VISIBLE // Mostrar btnVoucher después de un pago exitoso
+                // Hacer visible el botón de comprobante después de un pago exitoso
+                btnVoucher.visibility = View.VISIBLE
             }
         }
 
         // Acción para el botón de comprobante
         btnVoucher.setOnClickListener {
             val intent = Intent(this, ComprobantePago::class.java).apply {
-                putExtra("clientNumber", etClientNumber.text.toString())
-                putExtra("nombreApellido", tvSQLSurnameName.text.toString())
-                putExtra("tipoCliente", if (spTipoActividad.selectedItem.toString() == "FULL ACCESS") "Socio" else "No Socio")
-                putExtra("actividad", spTipoActividad.selectedItem.toString())
-                putExtra("fechaInscripcion", getCurrentDate())
-                putExtra("fechaVencimiento", getSelectedVencimiento())
-                putExtra("formaPago", getSelectedPaymentMethod())
-                putExtra("precio", rbEfectivo.text.toString())
+                putExtra("nombreCompleto", clienteNombreCompleto)
+                putExtra("idCliente", clienteId)
+                putExtra("tipoCliente", tipoCliente)
+                putExtra("tipoActividad", tipoActividad)
+                putExtra("fechaInscripcion", fechaInscripcion)
+                putExtra("fechaVencimiento", fechaVencimiento)
+                putExtra("total", total)
+                putExtra("formaDePago", getSelectedPaymentMethod())
             }
             startActivity(intent)
             resetForm() // Restablecer el formulario después de generar el comprobante
@@ -91,25 +102,25 @@ class Pagos : AppCompatActivity() {
         val clientData = dbHelper.getClientData(clientNumber)
 
         if (clientData != null) {
-            tvSQLSurnameName.text = "${clientData.apellido} ${clientData.nombre}"
+            clienteNombreCompleto = "${clientData.apellido} ${clientData.nombre}"
+            tvSQLSurnameName.text = clienteNombreCompleto
+            clienteId = clientNumber.toString()
 
             if (clientData.esSocio) {
-                // Si es socio, configurar "FULL ACCESS" en Spinner y precio fijo de 25000
+                tipoCliente = "Socio"
                 val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, listOf("FULL ACCESS"))
                 spTipoActividad.adapter = adapter
-                spTipoActividad.isEnabled = false // Deshabilita el spinner para socios
-                rbEfectivo.text = "$25000"  // Asegura que el precio se mantenga en 25000 para socios
+                tipoActividad = "FULL ACCESS"
+                rbEfectivo.text = "$25000"
+                total = "25000"
             } else {
-                // Si no es socio, habilitar y cargar actividades en el spinner
-                spTipoActividad.isEnabled = true
+                tipoCliente = "No Socio"
                 loadActivitiesIntoSpinner()
             }
         } else {
             Toast.makeText(this, "Cliente no encontrado", Toast.LENGTH_SHORT).show()
         }
     }
-
-
 
     private fun loadActivitiesIntoSpinner() {
         val activities = dbHelper.getAvailableActivities()
@@ -119,17 +130,15 @@ class Pagos : AppCompatActivity() {
 
         spTipoActividad.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View, position: Int, id: Long) {
-                // Actualizar precio en efectivo solo si el spinner está habilitado (no es socio)
-                if (spTipoActividad.isEnabled) {
-                    val selectedActivity = activities[position]
-                    rbEfectivo.text = "$${selectedActivity.costo}" // Actualizar precio según la actividad
-                }
+                val selectedActivity = activities[position]
+                tipoActividad = selectedActivity.nombre
+                rbEfectivo.text = "$${selectedActivity.costo}"
+                total = selectedActivity.costo.toString()
             }
 
             override fun onNothingSelected(parent: AdapterView<*>) {
-                if (spTipoActividad.isEnabled) {
-                    rbEfectivo.text = "" // Limpiar precio si no se selecciona nada
-                }
+                rbEfectivo.text = ""
+                total = ""
             }
         }
     }
@@ -140,15 +149,11 @@ class Pagos : AppCompatActivity() {
 
         if (clientNumber != null && selectedPaymentMethod.isNotEmpty()) {
             val isSocio = dbHelper.isSocio(clientNumber)
-            val activity: String
-            val cost: Float
-            val fechaVencimiento: String
+            fechaInscripcion = getCurrentDate()
 
             if (isSocio) {
-                activity = "FULL ACCESS"
-                cost = 25000f
                 fechaVencimiento = dbHelper.getOneMonthLaterDate()
-                val success = dbHelper.insertPaymentCuota(clientNumber, activity, selectedPaymentMethod, cost, fechaVencimiento)
+                val success = dbHelper.insertPaymentCuota(clientNumber, tipoActividad, selectedPaymentMethod, total.toFloat(), fechaVencimiento)
                 if (success) {
                     Toast.makeText(this, "Pago registrado exitosamente en pagos_cuotas", Toast.LENGTH_SHORT).show()
                     return true
@@ -156,11 +161,8 @@ class Pagos : AppCompatActivity() {
                     Toast.makeText(this, "Error al registrar el pago en pagos_cuotas", Toast.LENGTH_SHORT).show()
                 }
             } else {
-                val selectedActivity = spTipoActividad.selectedItem.toString().split(" - ")[0]
-                activity = selectedActivity
-                cost = dbHelper.getActivityCost(selectedActivity) ?: 0f
-                fechaVencimiento = dbHelper.getCurrentDate()
-                val success = dbHelper.insertPaymentActividad(clientNumber, activity, selectedPaymentMethod, cost, fechaVencimiento)
+                fechaVencimiento = fechaInscripcion
+                val success = dbHelper.insertPaymentActividad(clientNumber, tipoActividad, selectedPaymentMethod, total.toFloat(), fechaVencimiento)
                 if (success) {
                     Toast.makeText(this, "Pago registrado exitosamente en pagos_actividades", Toast.LENGTH_SHORT).show()
                     return true
@@ -177,7 +179,7 @@ class Pagos : AppCompatActivity() {
     private fun resetForm() {
         etClientNumber.text.clear()
         tvSQLSurnameName.text = ""
-        spTipoActividad.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, listOf(""))  // Spinner vacío
+        spTipoActividad.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, listOf(""))  // Limpiar Spinner
         rbEfectivo.text = "" // Limpiar precio efectivo
         rgPaymentMethod.clearCheck() // Limpiar selección de radio buttons
         btnVoucher.visibility = View.GONE // Ocultar btnVoucher
@@ -199,9 +201,5 @@ class Pagos : AppCompatActivity() {
         val month = calendar.get(Calendar.MONTH) + 1
         val day = calendar.get(Calendar.DAY_OF_MONTH)
         return "$year-${String.format("%02d", month)}-${String.format("%02d", day)}"
-    }
-
-    private fun getSelectedVencimiento(): String {
-        return if (spTipoActividad.selectedItem.toString() == "FULL ACCESS") dbHelper.getOneMonthLaterDate() else getCurrentDate()
     }
 }
