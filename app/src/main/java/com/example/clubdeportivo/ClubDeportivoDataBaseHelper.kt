@@ -23,7 +23,7 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
 
     companion object {
         private const val DATABASE_NAME = "CLUB_DEPORTIVO.db"
-        private const val DATABASE_VERSION = 2
+        private const val DATABASE_VERSION = 3
 
         private const val TABLE_CLIENTES = "clientes"
         private const val TABLE_NO_SOCIOS = "no_socios"
@@ -45,6 +45,7 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
 
     // Clase de datos para actividades
     data class ActivityData(
+        val idActividad: Int,
         val nombre: String,
         val costo: Float
     )
@@ -150,19 +151,19 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         db.execSQL(createPagosCuotasTable)
 
         val createPagosActividadesTable = """
-            CREATE TABLE $TABLE_PAGOS_ACTIVIDADES (
-                Id_Cuota INTEGER PRIMARY KEY AUTOINCREMENT,
-                Descripcion TEXT NOT NULL,
-                Monto FLOAT NOT NULL,
-                Fecha_Pago DATE NOT NULL,
-                Fecha_Vencimiento DATE NOT NULL,
-                Id_Actividad INTEGER,
-                Id_Socio INTEGER,
-                Id_NoSocio INTEGER,  -- Incluye esta línea para asegurar que la columna exista
-                FOREIGN KEY (Id_Actividad) REFERENCES $TABLE_ACTIVIDADES(Id_Actividad),
-                FOREIGN KEY (Id_Socio) REFERENCES $TABLE_SOCIOS(Id_Socio)
-            )
-        """.trimIndent()
+        CREATE TABLE $TABLE_PAGOS_ACTIVIDADES (
+            Id_Cuota INTEGER PRIMARY KEY AUTOINCREMENT,
+            Descripcion TEXT NOT NULL,
+            Monto FLOAT NOT NULL,
+            Fecha_Pago DATE NOT NULL,
+            Fecha_Vencimiento DATE NOT NULL,
+            Id_Actividad INTEGER,
+            Id_NoSocio INTEGER,  -- Este es el campo correcto
+            FOREIGN KEY (Id_Actividad) REFERENCES $TABLE_ACTIVIDADES(Id_Actividad),
+            FOREIGN KEY (Id_NoSocio) REFERENCES $TABLE_NO_SOCIOS(Id_NoSocio)
+        )
+         """.trimIndent()
+
         db.execSQL(createPagosActividadesTable)
 
         // Inserción de datos
@@ -242,15 +243,15 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         db.execSQL("INSERT INTO PAGOS_CUOTAS (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_Socio) VALUES ('Actividad: FULL ACCESS - Costo: $25000 - Forma de pago: Efectivo', 25000, '2024-06-08', '2024-07-08', 9)")
 
         // Inserción de datos en la tabla PAGOS_ACTIVIDADES
-        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_NoSocio) VALUES ('Actividad: Fútbol - Costo: $500 - Forma de pago: Tarjeta (1 cuota)', 500, '2024-05-30', '2024-05-30', 1)")
-        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_NoSocio) VALUES ('Actividad: Fútbol - Costo: $500 - Forma de pago: Tarjeta (3 cuotas)', 500, '2024-06-01', '2024-06-01', 2)")
-        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_NoSocio) VALUES ('Actividad: Natación - Costo: $1000 - Forma de pago: Tarjeta (6 cuotas)', 1000, '2024-06-02', '2024-06-02', 3)")
-        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_NoSocio) VALUES ('Actividad: Natación - Costo: $1000 - Forma de pago: Efectivo', 1000, '2024-06-03', '2024-06-03', 4)")
-        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_NoSocio) VALUES ('Actividad: Yoga - Costo: $300 - Forma de pago: Tarjeta (1 cuota)', 300, '2024-06-04', '2024-06-04', 5)")
-        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_NoSocio) VALUES ('Actividad: Yoga - Costo: $300 - Forma de pago: Efectivo', 300, '2024-06-05', '2024-06-05', 6)")
-        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_NoSocio) VALUES ('Actividad: Tennis - Costo: $600 - Forma de pago: Efectivo', 600, '2024-06-06', '2024-06-06', 7)")
-        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_NoSocio) VALUES ('Actividad: Basket - Costo: $450.50 - Forma de pago: Tarjeta (3 cuotas)', 450.50, '2024-06-07', '2024-06-07', 8)")
-        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_NoSocio) VALUES ('Actividad: Basket - Costo: $450.50 - Forma de pago: Tarjeta (6 cuotas)', 450.50, '2024-06-08', '2024-06-08', 9)")
+        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_Actividad,  Id_NoSocio) VALUES ('Actividad: Fútbol - Costo: $500 - Forma de pago: Tarjeta (1 cuota)', 500, '2024-05-30', '2024-05-30',1, 1)")
+        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_Actividad, Id_NoSocio) VALUES ('Actividad: Fútbol - Costo: $500 - Forma de pago: Tarjeta (3 cuotas)', 500, '2024-06-01', '2024-06-01',1, 2)")
+        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_Actividad, Id_NoSocio) VALUES ('Actividad: Natación - Costo: $1000 - Forma de pago: Tarjeta (6 cuotas)', 1000, '2024-06-02', '2024-06-02',2, 3)")
+        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_Actividad, Id_NoSocio) VALUES ('Actividad: Natación - Costo: $1000 - Forma de pago: Efectivo', 1000, '2024-06-03', '2024-06-03',2, 4)")
+        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_Actividad, Id_NoSocio) VALUES ('Actividad: Yoga - Costo: $300 - Forma de pago: Tarjeta (1 cuota)', 300, '2024-06-04', '2024-06-04',3, 5)")
+        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_Actividad, Id_NoSocio) VALUES ('Actividad: Yoga - Costo: $300 - Forma de pago: Efectivo', 300, '2024-06-05', '2024-06-05',3, 6)")
+        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_Actividad, Id_NoSocio) VALUES ('Actividad: Tennis - Costo: $600 - Forma de pago: Efectivo', 600, '2024-06-06', '2024-06-06',4, 7)")
+        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_Actividad, Id_NoSocio) VALUES ('Actividad: Basket - Costo: $450.50 - Forma de pago: Tarjeta (3 cuotas)', 450.50, '2024-06-07', '2024-06-07',5, 8)")
+        db.execSQL("INSERT INTO PAGOS_ACTIVIDADES (Descripcion, Monto, Fecha_Pago, Fecha_Vencimiento, Id_Actividad, Id_NoSocio) VALUES ('Actividad: Basket - Costo: $450.50 - Forma de pago: Tarjeta (6 cuotas)', 450.50, '2024-06-08', '2024-06-08',5, 9)")
 
         // Inserción de datos en la tabla no_socios_actividades
         db.execSQL("INSERT INTO no_socios_actividades (id_actividad, id_nosocio) VALUES (1, 1)")
@@ -409,7 +410,7 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         return isSocio
     }
 
-    fun insertPaymentCuota(clientNumber: Int, activity: String, paymentMethod: String, cost: Float, fechaVencimiento: String): Boolean {
+    fun insertPaymentCuota(clientNumber: Int, activity: String, paymentMethod: String, cost: Float, fechaVencimiento: String): Boolean{
         val db = this.writableDatabase
         val values = ContentValues().apply {
             put("Descripcion", "Actividad: $activity - Costo: $$cost - Forma de pago: $paymentMethod")
@@ -423,7 +424,7 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         return success
     }
 
-    fun insertPaymentActividad(clientNumber: Int, activity: String, paymentMethod: String, cost: Float, fechaVencimiento: String): Boolean {
+    fun insertPaymentActividad(clientNumber: Int, idActividad: Int, activity: String, paymentMethod: String, cost: Float, fechaVencimiento: String): Boolean {
         val db = this.writableDatabase
         val values = ContentValues().apply {
             put("Descripcion", "Actividad: $activity - Costo: $$cost - Forma de pago: $paymentMethod")
@@ -431,11 +432,13 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
             put("Fecha_Pago", getCurrentDate())
             put("Fecha_Vencimiento", fechaVencimiento)
             put("Id_NoSocio", clientNumber)
+            put("Id_Actividad", idActividad) // Asegúrate de incluir esto
         }
         val success = db.insert("pagos_actividades", null, values) != -1L
         db.close()
         return success
     }
+
 
     // Métodos para obtener fechas
     public fun getCurrentDate(): String {
@@ -487,20 +490,22 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         val db = this.readableDatabase
         val activities = mutableListOf<ActivityData>()
 
-        // Consulta para obtener nombres y costos de las actividades
-        val query = "SELECT Nombre, Costo FROM actividades WHERE Disponibilidad = 1"
+        // Consulta para obtener id, nombre y costo de las actividades
+        val query = "SELECT Id_Actividad, Nombre, Costo FROM actividades WHERE Disponibilidad = 1"
         val cursor = db.rawQuery(query, null)
 
         if (cursor.moveToFirst()) {
             do {
+                val idActividad = cursor.getInt(cursor.getColumnIndexOrThrow("Id_Actividad"))
                 val nombre = cursor.getString(cursor.getColumnIndexOrThrow("Nombre"))
                 val costo = cursor.getFloat(cursor.getColumnIndexOrThrow("Costo"))
-                activities.add(ActivityData(nombre, costo))
+                activities.add(ActivityData(idActividad, nombre, costo))
             } while (cursor.moveToNext())
         }
         cursor.close()
         return activities
     }
+
 
     fun getActivityCost(activityName: String): Float? {
         val db = this.readableDatabase
@@ -567,6 +572,22 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
             false // Usuario no encontrado
         }
     }
+
+    fun getActivityIdByName(activityName: String): Int? {
+        val db = this.readableDatabase
+        val query = "SELECT Id_Actividad FROM actividades WHERE Nombre = ?"
+        val cursor = db.rawQuery(query, arrayOf(activityName))
+
+        return if (cursor.moveToFirst()) {
+            val idActividad = cursor.getInt(cursor.getColumnIndexOrThrow("Id_Actividad"))
+            cursor.close()
+            idActividad
+        } else {
+            cursor.close()
+            null
+        }
+    }
+
 
 
 

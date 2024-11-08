@@ -82,9 +82,10 @@ class Pagos : AppCompatActivity() {
         }
 
         // Acción para el botón de comprobante
+        // Acción para el botón de comprobante
         btnVoucher.setOnClickListener {
             val intent = Intent(this, ComprobantePago::class.java).apply {
-                putExtra("nombreCompleto", clienteNombreCompleto)
+                putExtra("nombreYApellido", clienteNombreCompleto)  // Cambiar clave a "nombreYApellido"
                 putExtra("idCliente", clienteId)
                 putExtra("tipoCliente", tipoCliente)
                 putExtra("tipoActividad", tipoActividad)
@@ -96,6 +97,7 @@ class Pagos : AppCompatActivity() {
             startActivity(intent)
             resetForm() // Restablecer el formulario después de generar el comprobante
         }
+
     }
 
     private fun findClientAndSetupPaymentOptions(clientNumber: Int) {
@@ -161,13 +163,20 @@ class Pagos : AppCompatActivity() {
                     Toast.makeText(this, "Error al registrar el pago en pagos_cuotas", Toast.LENGTH_SHORT).show()
                 }
             } else {
-                fechaVencimiento = fechaInscripcion
-                val success = dbHelper.insertPaymentActividad(clientNumber, tipoActividad, selectedPaymentMethod, total.toFloat(), fechaVencimiento)
-                if (success) {
-                    Toast.makeText(this, "Pago registrado exitosamente en pagos_actividades", Toast.LENGTH_SHORT).show()
-                    return true
+                // Obtener el ID de la actividad basándote en el nombre de la actividad
+                val idActividad = dbHelper.getActivityIdByName(tipoActividad)
+
+                if (idActividad != null) {
+                    fechaVencimiento = fechaInscripcion
+                    val success = dbHelper.insertPaymentActividad(clientNumber, idActividad, tipoActividad, selectedPaymentMethod, total.toFloat(), fechaVencimiento)
+                    if (success) {
+                        Toast.makeText(this, "Pago registrado exitosamente en pagos_actividades", Toast.LENGTH_SHORT).show()
+                        return true
+                    } else {
+                        Toast.makeText(this, "Error al registrar el pago en pagos_actividades", Toast.LENGTH_SHORT).show()
+                    }
                 } else {
-                    Toast.makeText(this, "Error al registrar el pago en pagos_actividades", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Error: Actividad no encontrada", Toast.LENGTH_SHORT).show()
                 }
             }
         } else {
@@ -175,6 +184,9 @@ class Pagos : AppCompatActivity() {
         }
         return false
     }
+
+
+
 
     private fun resetForm() {
         etClientNumber.text.clear()
