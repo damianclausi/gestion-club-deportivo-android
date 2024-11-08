@@ -165,10 +165,12 @@ class Pagos : AppCompatActivity() {
             } else {
                 // Obtener el ID de la actividad basándote en el nombre de la actividad
                 val idActividad = dbHelper.getActivityIdByName(tipoActividad)
+                // Obtener el ID de No Socio utilizando el clientNumber
+                val idNoSocio = dbHelper.getNoSocioIdByClientNumber(clientNumber)
 
-                if (idActividad != null) {
+                if (idActividad != null && idNoSocio != null) {
                     fechaVencimiento = fechaInscripcion
-                    val success = dbHelper.insertPaymentActividad(clientNumber, idActividad, tipoActividad, selectedPaymentMethod, total.toFloat(), fechaVencimiento)
+                    val success = dbHelper.insertPaymentActividad(idNoSocio, idActividad, tipoActividad, selectedPaymentMethod, total.toFloat(), fechaVencimiento)
                     if (success) {
                         Toast.makeText(this, "Pago registrado exitosamente en pagos_actividades", Toast.LENGTH_SHORT).show()
                         return true
@@ -176,7 +178,7 @@ class Pagos : AppCompatActivity() {
                         Toast.makeText(this, "Error al registrar el pago en pagos_actividades", Toast.LENGTH_SHORT).show()
                     }
                 } else {
-                    Toast.makeText(this, "Error: Actividad no encontrada", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Error: Actividad o No Socio no encontrado", Toast.LENGTH_SHORT).show()
                 }
             }
         } else {
@@ -184,6 +186,7 @@ class Pagos : AppCompatActivity() {
         }
         return false
     }
+
 
 
 

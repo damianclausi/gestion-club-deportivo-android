@@ -287,12 +287,11 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
             clientes.Apellido || ' ' || clientes.Nombre AS "Apellido y Nombre",
             actividades.Nombre AS "Actividad",
             pagos_actividades.Fecha_Vencimiento AS "Fecha Vencimiento"
-        FROM clientes
-        JOIN no_socios ON clientes.Id_Cliente = no_socios.Id_Cliente
-        JOIN no_socios_actividades ON no_socios.Id_NoSocio = no_socios_actividades.Id_NoSocio
-        JOIN actividades ON no_socios_actividades.Id_Actividad = actividades.Id_Actividad
-        JOIN pagos_actividades ON pagos_actividades.Id_NoSocio = no_socios.Id_NoSocio
-        ORDER BY clientes.Apellido, clientes.Nombre, actividades.Nombre
+        FROM pagos_actividades
+        JOIN no_socios ON pagos_actividades.Id_NoSocio = no_socios.Id_NoSocio
+        JOIN clientes ON no_socios.Id_Cliente = clientes.Id_Cliente
+        JOIN actividades ON pagos_actividades.Id_Actividad = actividades.Id_Actividad
+        ORDER BY pagos_actividades.Id_Cuota DESC
     """
 
         val cursor = db.rawQuery(query, null)
@@ -302,10 +301,10 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
                 val actividad = cursor.getString(cursor.getColumnIndexOrThrow("Actividad"))
                 val rawFechaVencimiento = cursor.getString(cursor.getColumnIndexOrThrow("Fecha Vencimiento"))
 
-                // Format the date manually
+                // Formatear la fecha
                 val fechaVencimiento = formatFechaManually(rawFechaVencimiento)
 
-                // Format the line with adjusted spacing, without showing ID
+                // Crear el texto formateado con el nombre, actividad y fecha de vencimiento
                 val formattedText = String.format("%-25s%-20s%s", nombreCompleto, actividad, fechaVencimiento)
                 actividadesClientes.add(formattedText)
             } while (cursor.moveToNext())
@@ -313,6 +312,10 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         cursor.close()
         return actividadesClientes
     }
+
+
+
+
 
     fun formatFechaManually(rawDate: String): String {
         return if (rawDate.contains("-")) {
@@ -424,20 +427,21 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         return success
     }
 
-    fun insertPaymentActividad(clientNumber: Int, idActividad: Int, activity: String, paymentMethod: String, cost: Float, fechaVencimiento: String): Boolean {
+    fun insertPaymentActividad(idNoSocio: Int, idActividad: Int, activity: String, paymentMethod: String, cost: Float, fechaVencimiento: String): Boolean {
         val db = this.writableDatabase
         val values = ContentValues().apply {
             put("Descripcion", "Actividad: $activity - Costo: $$cost - Forma de pago: $paymentMethod")
             put("Monto", cost)
             put("Fecha_Pago", getCurrentDate())
             put("Fecha_Vencimiento", fechaVencimiento)
-            put("Id_NoSocio", clientNumber)
-            put("Id_Actividad", idActividad) // Asegúrate de incluir esto
+            put("Id_NoSocio", idNoSocio)
+            put("Id_Actividad", idActividad)
         }
         val success = db.insert("pagos_actividades", null, values) != -1L
         db.close()
         return success
     }
+
 
 
     // Métodos para obtener fechas
@@ -587,6 +591,22 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
             null
         }
     }
+
+    fun getNoSocioIdByClientNumber(clientNumber: Int): Int? {
+        val db = this.readableDatabase
+        val query = "SELECT Id_NoSocio FROM no_socios WHERE Id_Cliente = ?"
+        val cursor = db.rawQuery(query, arrayOf(clientNumber.toString()))
+
+        return if (cursor.moveToFirst()) {
+            val idNoSocio = cursor.getInt(cursor.getColumnIndexOrThrow("Id_NoSocio"))
+            cursor.close()
+            idNoSocio
+        } else {
+            cursor.close()
+            null
+        }
+    }
+
 
 
 
