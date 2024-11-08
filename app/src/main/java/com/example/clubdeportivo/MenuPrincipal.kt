@@ -52,10 +52,7 @@ class MenuPrincipal : AppCompatActivity() {
         }
         //LISTAR MOROSOS
         val btnDebtors = findViewById<Button>(R.id.btnDebtors)
-        btnDebtors.setOnClickListener{
-            val intent = Intent(this, ListarMorosos::class.java)
-            startActivity(intent)
-        }
+
 
 
         // Botón para salir (volver a la MainActivity)
@@ -93,7 +90,8 @@ class MenuPrincipal : AppCompatActivity() {
         } else {
             // Configuración del botón para los administradores
             btnDebtors.setOnClickListener {
-                // Acción para ver morosos
+                val intent = Intent(this, ListarMorosos::class.java)
+                startActivity(intent)
             }
         }
 
