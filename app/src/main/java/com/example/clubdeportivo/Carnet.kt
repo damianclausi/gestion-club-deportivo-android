@@ -1,22 +1,27 @@
 package com.example.clubdeportivo
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.pdf.PdfDocument
 import android.os.Bundle
+import android.os.Environment
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 
 class Carnet : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         setContentView(R.layout.activity_carnet)
 
-        val btnBackCardToPrincipalMenu = findViewById<androidx.appcompat.widget.AppCompatButton>(R.id.btnBackCardToPrincipalMenu)
-        btnBackCardToPrincipalMenu.setOnClickListener{
+        val btnBackCardToPrincipalMenu = findViewById<Button>(R.id.btnBackCardToPrincipalMenu)
+        btnBackCardToPrincipalMenu.setOnClickListener {
             val intent = Intent(this, MenuPrincipal::class.java)
             startActivity(intent)
         }
@@ -34,45 +39,71 @@ class Carnet : AppCompatActivity() {
             findViewById<TextView>(R.id.tvFechaNacimiento).text = socioData.fechaNacimiento
             findViewById<TextView>(R.id.tvFechaIngreso).text = socioData.fechaIngreso
         } else {
-            // Manejo del caso donde el socio no existe
             findViewById<TextView>(R.id.tvNombreApellido).text = "Socio no encontrado"
         }
 
-        //compartir
-        // Inicializa el botón de compartir
-        val btnVoucher = findViewById<Button>(R.id.btnVoucher)
+        val btnGeneratePdf = findViewById<Button>(R.id.btnVoucher)
 
-        // Obtén los datos que deseas compartir
-        val numeroCarnet = findViewById<TextView>(R.id.tvNumeroCarnet).text.toString()
-        val nombreApellido = findViewById<TextView>(R.id.tvNombreApellido).text.toString()
-        val documento = findViewById<TextView>(R.id.tvDocumento).text.toString()
-        val direccion = findViewById<TextView>(R.id.tvDireccion).text.toString()
-        val fechaNacimiento = findViewById<TextView>(R.id.tvFechaNacimiento).text.toString()
-        val fechaIngreso = findViewById<TextView>(R.id.tvFechaIngreso).text.toString()
-
-        // Acción del botón para compartir
-        btnVoucher.setOnClickListener {
-            // Construye el mensaje que deseas compartir
-            val shareMessage = """
-                Club Deportivo
-                Número de Carnet: $numeroCarnet
-                Nombre y Apellido: $nombreApellido
-                Documento: $documento
-                Dirección: $direccion
-                Fecha de Nacimiento: $fechaNacimiento
-                Fecha de Ingreso: $fechaIngreso
-            """.trimIndent()
-
-            // Configura el Intent de compartir
-            val shareIntent = Intent().apply {
-                action = Intent.ACTION_SEND
-                putExtra(Intent.EXTRA_TEXT, shareMessage)
-                type = "text/plain"
+        btnGeneratePdf.setOnClickListener {
+            val carnetLayout = findViewById<View>(R.id.flCarnetSocio) // Layout principal
+            val pdfFile = createPdfFromView(carnetLayout)
+            if (pdfFile != null) {
+                sharePdf(pdfFile)
+            } else {
+                Toast.makeText(this, "Error al generar PDF", Toast.LENGTH_SHORT).show()
             }
-
-            // Inicia el Intent
-            startActivity(Intent.createChooser(shareIntent, "Compartir comprobante vía"))
         }
+    }
 
+    private fun createPdfFromView(view: View): File? {
+        // Captura la vista como bitmap
+        val bitmap = getBitmapFromView(view)
+
+        // Crear un archivo PDF en el almacenamiento externo
+        val pdfDirPath = File(getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS), "ClubDeportivo")
+        if (!pdfDirPath.exists()) pdfDirPath.mkdir()
+        val pdfFile = File(pdfDirPath, "CarnetSocio.pdf")
+
+        val document = PdfDocument()
+        val pageInfo = PdfDocument.PageInfo.Builder(bitmap.width, bitmap.height, 1).create()
+        val page = document.startPage(pageInfo)
+        val canvas = page.canvas
+        canvas.drawBitmap(bitmap, 0f, 0f, null)
+        document.finishPage(page)
+
+        try {
+            FileOutputStream(pdfFile).use { out ->
+                document.writeTo(out)
+            }
+            document.close()
+            Toast.makeText(this, "PDF generado en: ${pdfFile.absolutePath}", Toast.LENGTH_SHORT).show()
+            return pdfFile
+        } catch (e: IOException) {
+            e.printStackTrace()
+            return null
+        }
+    }
+
+    private fun getBitmapFromView(view: View): Bitmap {
+        // Mide y crea el bitmap en tamaño completo
+        view.measure(
+            View.MeasureSpec.makeMeasureSpec(view.width, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        )
+        view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+        val bitmap = Bitmap.createBitmap(view.measuredWidth, view.measuredHeight, Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(bitmap)
+        view.draw(canvas)
+        return bitmap
+    }
+
+    private fun sharePdf(pdfFile: File) {
+        val uri = androidx.core.content.FileProvider.getUriForFile(this, "$packageName.fileprovider", pdfFile)
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "application/pdf"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        startActivity(Intent.createChooser(shareIntent, "Compartir PDF vía"))
     }
 }
