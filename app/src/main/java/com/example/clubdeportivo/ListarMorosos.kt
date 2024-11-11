@@ -27,23 +27,14 @@ class ListarMorosos : AppCompatActivity() {
         // Obtener clientes morosos desde la base de datos
         val clientesMorosos = dbHelper.obtenerClientesMorosos()
 
-        // Determinar ancho máximo de "Apellido y Nombre" para centrar
-        val maxNombreLength = clientesMorosos.maxOfOrNull { it.nombreCompleto.length } ?: 0
-        val totalWidth = 50  // Ajusta el ancho total para centrar mejor
-
+        // Formato de salida
         val formattedList = clientesMorosos.map { cliente ->
-            val idCliente = cliente.clienteId.toString().padEnd(10)
-            val nombreCompleto = cliente.nombreCompleto
+            val diasMora = cliente.diasMora.toString().padStart(0)
+            val idCliente = cliente.clienteId.toString().padStart(15)
+            val nombreCompleto = cliente.nombreCompleto.padEnd(25)
 
-            // Calcular espacios para centrar "Apellido y Nombre"
-            val spacesToCenter = (totalWidth - maxNombreLength) / 2
-            val nombreCompletoFormatted = " ".repeat(spacesToCenter) + nombreCompleto.padEnd(maxNombreLength)
-
-            // Alinear "Días" más hacia el margen derecho usando tabs adicionales
-            val diasMora = "\t\t\t\t\t\t\t" + cliente.diasMora.toString().padStart(10)  // Añadir dos tabs antes de "Días"
-
-            // Concatenar en el formato final
-            "$idCliente$nombreCompletoFormatted$diasMora"
+            // Concatenar en el orden deseado
+            "$diasMora$idCliente\t\t\t\t\t\t\t\t\t\t\t\t$nombreCompleto"
         }
 
         // Mostrar en la lista
