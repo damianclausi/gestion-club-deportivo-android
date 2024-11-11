@@ -284,8 +284,8 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         val db = this.readableDatabase
         val query = """
         SELECT 
-            clientes.Apellido || ' ' || clientes.Nombre AS "Apellido y Nombre",
             actividades.Nombre AS "Actividad",
+            clientes.Apellido || ' ' || clientes.Nombre AS "Apellido y Nombre",
             pagos_actividades.Fecha_Vencimiento AS "Fecha Vencimiento"
         FROM pagos_actividades
         JOIN no_socios ON pagos_actividades.Id_NoSocio = no_socios.Id_NoSocio
@@ -297,21 +297,22 @@ class ClubDeportivoDataBaseHelper(context: Context) : SQLiteOpenHelper(context, 
         val cursor = db.rawQuery(query, null)
         if (cursor.moveToFirst()) {
             do {
-                val nombreCompleto = cursor.getString(cursor.getColumnIndexOrThrow("Apellido y Nombre"))
                 val actividad = cursor.getString(cursor.getColumnIndexOrThrow("Actividad"))
+                val nombreCompleto = cursor.getString(cursor.getColumnIndexOrThrow("Apellido y Nombre"))
                 val rawFechaVencimiento = cursor.getString(cursor.getColumnIndexOrThrow("Fecha Vencimiento"))
 
                 // Formatear la fecha
                 val fechaVencimiento = formatFechaManually(rawFechaVencimiento)
 
-                // Crear el texto formateado con el nombre, actividad y fecha de vencimiento
-                val formattedText = String.format("%-25s%-20s%s", nombreCompleto, actividad, fechaVencimiento)
+                // Crear el texto formateado en el orden deseado: Actividad, Apellido y Nombre, Fecha de Vencimiento
+                val formattedText = String.format("%-20s%-25s%s", actividad, nombreCompleto, fechaVencimiento)
                 actividadesClientes.add(formattedText)
             } while (cursor.moveToNext())
         }
         cursor.close()
         return actividadesClientes
     }
+
 
 
 

@@ -28,16 +28,8 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
+        android:weightSum="3"
         android:layout_marginBottom="8dp">
-
-
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Apellido y Nombre"
-            android:textStyle="bold" />
 
         <TextView
             android:layout_width="0dp"
@@ -45,10 +37,17 @@
             android:layout_weight="1"
             android:text="Actividad"
             android:textStyle="bold" />
+
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="0.5"
+            android:layout_weight="1.3"
+            android:text="Apellido y Nombre"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.7"
             android:text="Fecha"
             android:textStyle="bold" />
     </LinearLayout>
